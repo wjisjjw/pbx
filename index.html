@@ -108,14 +108,14 @@ select{appearance:auto}
 
 /* Task list */
 .task-list{margin-bottom:12px}
-.task-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);background:#f8f9fa;margin-bottom:6px;min-height:44px;cursor:pointer;transition:all .2s}
+.task-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);background:#f8f9fa;margin-bottom:6px;min-height:44px;cursor:pointer;transition:all .2s}
 .task-item:hover{background:#eee}
 .task-item.completed{opacity:.7;background:#d4edda}
 .task-check{width:24px;height:24px;border-radius:50%;border:2px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .task-check.checked{background:var(--green-mid);border-color:var(--green-mid);color:#fff;font-size:14px}
-.task-info{flex:1;min-width:0}
-.task-text{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-.task-meta{display:flex;gap:4px;margin-top:3px;align-items:center}
+.task-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.task-text{font-size:18px;white-space:normal;word-break:break-word;line-height:1.4;font-weight:500;width:100%}
+.task-meta{display:flex;gap:4px;margin-top:4px;align-items:center;flex-wrap:wrap}
 .task-status-btn{padding:2px 6px;border-radius:8px;font-size:10px;cursor:pointer;border:1px solid #ddd;background:#fff}
 .task-actions{display:flex;gap:4px;flex-shrink:0}
 
@@ -631,7 +631,7 @@ PBX.Plan = {
       const sTag = t.status==='completed'?'tag-done':t.status==='in_progress'?'tag-progress':'tag-pending';
       html += `<div style="display:flex;gap:4px;align-items:center;padding:4px 0;font-size:12px">
         <span class="tag ${pTag}">${t.priority==='high'?'高':t.priority==='mid'?'中':'低'}</span>
-        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.text}</span>
+        <span style="flex:1;white-space:normal;word-break:break-word;line-height:1.3">${t.text}</span>
         <span class="tag ${sTag}">${t.status==='completed'?'✓':t.status==='in_progress'?'►':'○'}</span>
       </div>`;
     });
