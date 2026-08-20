@@ -108,13 +108,14 @@ select{appearance:auto}
 
 /* Task list */
 .task-list{margin-bottom:12px}
-.task-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);background:#f8f9fa;margin-bottom:6px;min-height:44px;cursor:pointer;transition:all .2s}
+.task-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);background:#f8f9fa;margin-bottom:6px;min-height:44px;cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.task-item:active{background:var(--active)}
 .task-item:hover{background:#eee}
 .task-item.completed{opacity:.7;background:#d4edda}
 .task-check{width:24px;height:24px;border-radius:50%;border:2px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .task-check.checked{background:var(--green-mid);border-color:var(--green-mid);color:#fff;font-size:14px}
 .task-info{flex:1;min-width:0;display:flex;flex-direction:column}
-.task-text{font-size:18px;white-space:normal;word-break:break-word;line-height:1.4;font-weight:500;width:100%}
+.task-text{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;width:100%}
 .task-meta{display:flex;gap:4px;margin-top:4px;align-items:center;flex-wrap:wrap}
 .task-status-btn{padding:2px 6px;border-radius:8px;font-size:10px;cursor:pointer;border:1px solid #ddd;background:#fff}
 .task-actions{display:flex;gap:4px;flex-shrink:0}
@@ -487,8 +488,8 @@ PBX.Plan = {
         const sTag = t.status==='completed'?'tag-done':t.status==='in_progress'?'tag-progress':'tag-pending';
         const sLabel = t.status==='completed'?'已完成':t.status==='in_progress'?'进行中':'待完成';
         const slotLabel = t.timeSlot ? t.timeSlot : '';
-        html += `<div class="task-item ${isChecked?'completed':''}">
-          <div class="task-check ${isChecked?'checked':''}" onclick="PBX.Plan.toggleComplete('${t.id}')">${isChecked?'✓':''}</div>
+        html += `<div class="task-item ${isChecked?'completed':''}" onclick="PBX.Plan.viewTask('${t.id}')">
+          <div class="task-check ${isChecked?'checked':''}" onclick="event.stopPropagation();PBX.Plan.toggleComplete('${t.id}')">${isChecked?'✓':''}</div>
           <div class="task-info">
             <div class="task-text">${t.text}</div>
             <div class="task-meta">
@@ -498,8 +499,9 @@ PBX.Plan = {
             </div>
           </div>
           <div class="task-actions">
-            ${!isChecked?`<button class="btn btn-sm btn-outline" onclick="PBX.Plan.cycleStatus('${t.id}')">⏩</button>`:''}
-            <button class="btn btn-sm btn-danger" onclick="PBX.Plan.deleteTask('${t.id}')">✕</button>
+            ${!isChecked?`<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();PBX.Plan.cycleStatus('${t.id}')">⏩</button>`:''}
+            <button class="btn btn-sm btn-green" onclick="event.stopPropagation();PBX.Plan.viewTask('${t.id}')">查看</button>
+            <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();PBX.Plan.deleteTask('${t.id}')">✕</button>
           </div>
         </div>`;
       });
@@ -738,6 +740,33 @@ PBX.Plan = {
     else task.completedAt = null;
     PBX.Storage.setTasks(tasks);
     this.render();
+  },
+
+  viewTask(id){
+    const tasks = PBX.Storage.getTasks();
+    const dt = this.selectedDate;
+    const t = (tasks[dt]||[]).find(t=>t.id===id);
+    if(!t) return;
+    const pTag = t.priority==='high'?'tag-high':t.priority==='mid'?'tag-mid':'tag-low';
+    const pLabel = t.priority==='high'?'高优先级':t.priority==='mid'?'中优先级':'低优先级';
+    const sTag = t.status==='completed'?'tag-done':t.status==='in_progress'?'tag-progress':'tag-pending';
+    const sLabel = t.status==='completed'?'已完成':t.status==='in_progress'?'进行中':'待完成';
+    PBX.Modal.show(`
+      <div class="modal-title">📋 任务详情</div>
+      <div style="background:#f8f9fa;border-radius:8px;padding:12px;margin-bottom:10px">
+        <div style="font-size:17px;font-weight:600;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--text)">${t.text}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between"><span style="color:#888">优先级</span><span class="tag ${pTag}">${pLabel}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#888">状态</span><span class="tag ${sTag}">${sLabel}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#888">日期</span><span>${dt}</span></div>
+        <div style="display:flex;justify-content:space-between"><span style="color:#888">时间段</span><span>${t.timeSlot||'无'}</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="PBX.Modal.hide()">关闭</button>
+        ${t.status==='completed'?'':`<button class="btn btn-primary" onclick="PBX.Modal.hide();PBX.Plan.toggleComplete('${t.id}')">${t.status==='in_progress'?'完成':'标为完成'}</button>`}
+      </div>
+    `);
   },
 
   deleteTask(id){
