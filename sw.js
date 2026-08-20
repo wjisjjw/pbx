@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pbx-v3';
+const CACHE_NAME = 'pbx-v4';
 const ASSETS = [
   'index.html',
   'manifest.json',
@@ -28,16 +28,20 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   
+  // Navigation: network-first (always get latest page), fallback to cache offline
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      caches.match('index.html').then(cached => {
-        if (cached) return cached;
-        return fetch(event.request);
-      })
+      fetch(event.request).then(response => {
+        // Cache the fresh page for offline use
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put('index.html', clone));
+        return response;
+      }).catch(() => caches.match('index.html'))
     );
     return;
   }
 
+  // Other assets: cache-first with background revalidation
   event.respondWith(
     caches.match(event.request).then(cached => {
       const fetchPromise = fetch(event.request).then(response => {
