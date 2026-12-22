@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PBX">
+<meta name="apple-mobile-web-app-title" content="每日任务">
 <meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="app-icon-192.png">
 <link rel="apple-touch-icon" sizes="512x512" href="app-icon-512.png">
-<title>PBX - 每日工作台</title>
+<title>每日任务</title>
 <style>
-:root{--pink:#111111;--bg:#f2f2f2;--text:#111111;--card:#ffffff;--active:#111111;--pink-deep:#111111;--pink-mid:#444444;--green-light:#e6e6e6;--green-mid:#333333;--green-deep:#111111;--line:#c8c8c8;--muted:#555555;--shadow:0 1px 4px rgba(0,0,0,.1);--radius:12px;--radius-sm:8px}
+:root{--pink:#111111;--bg:#f2f2f2;--text:#111111;--card:#ffffff;--active:#111111;--pink-deep:#111111;--pink-mid:#444444;--green-light:#e6e6e6;--green-mid:#333333;--green-deep:#111111;--line:#c8c8c8;--muted:#555555;--alert:#c62828;--alert-dark:#9b1c1c;--alert-bg:#fff2f2;--alert-line:#e57373;--shadow:0 1px 4px rgba(0,0,0,.1);--radius:12px;--radius-sm:8px}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
 body{display:flex;flex-direction:row}
@@ -48,11 +48,11 @@ select{appearance:auto}
 .form-group{margin-bottom:10px}
 .form-label{font-size:16px;font-weight:600;margin-bottom:6px;display:block;color:#111}
 .tag{display:inline-block;padding:3px 10px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid #111;white-space:nowrap;flex-shrink:0}
-.tag-high{background:#111;color:#fff}
+.tag-high{background:var(--alert);color:#fff;border-color:var(--alert)}
 .tag-mid{background:#444;color:#fff;border-color:#444}
 .tag-low{background:#fff;color:#111}
-.tag-pending{background:#fff;color:#111}
-.tag-progress{background:#444;color:#fff;border-color:#444}
+.tag-pending{background:#fff;color:var(--alert-dark);border-color:var(--alert)}
+.tag-progress{background:var(--alert);color:#fff;border-color:var(--alert)}
 .tag-done{background:#c8c8c8;color:#555;border-color:#999}
 
 /* === MODAL === */
@@ -84,9 +84,9 @@ select{appearance:auto}
 .cal-day.other-month{color:#999}
 .cal-dot{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);display:flex;gap:1px}
 .cal-dot span{width:4px;height:4px;border-radius:50%;display:inline-block}
-.cal-dot .d1{background:#999}
-.cal-dot .d2{background:#444}
-.cal-dot .d3{background:#111}
+.cal-dot .d1{background:var(--alert-line)}
+.cal-dot .d2{background:var(--alert)}
+.cal-dot .d3{background:var(--alert-dark)}
 
 /* Week view */
 .week-view{display:none}
@@ -104,19 +104,20 @@ select{appearance:auto}
 .tl-slot{padding:6px 4px;border-radius:var(--radius-sm);background:#fff;border:1px solid #ccc;font-size:10px;cursor:pointer;min-height:44px;transition:background .2s;position:relative}
 .tl-slot:hover{background:#ebebeb;opacity:1}
 .tl-slot .tl-time{font-weight:700;color:#555}
-.tl-slot .tl-task{font-size:14px;color:#111;font-weight:600;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tl-slot.has-task{background:#e6e6e6;border-color:#111}
+.tl-slot .tl-task{font-size:14px;color:var(--alert-dark);font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-slot.has-task{background:var(--alert-bg);border-color:var(--alert)}
 
-/* Task list — 未完成：亮色白底黑字；已完成：灰色暗色系 */
+/* Task list — 未完成：红色醒目提醒；已完成：灰色暗色系 */
 .task-list{margin-bottom:12px}
-.task-item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px;padding:10px 12px;border-radius:var(--radius-sm);background:#ffffff;margin-bottom:8px;min-height:44px;cursor:pointer;transition:all .2s;border:1px solid #111;border-left:5px solid #111;color:#111}
-.task-item:active{background:#e6e6e6}
-.task-item:hover{background:#f7f7f7}
+.task-item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--alert-bg);margin-bottom:8px;min-height:44px;cursor:pointer;transition:all .2s;border:1px solid var(--alert-line);border-left:6px solid var(--alert);color:#111}
+.task-item:active{background:#ffe4e4}
+.task-item:hover{background:#ffebeb}
 .task-item.completed{background:#c8c8c8;border-color:#999;border-left-color:#666;color:#555}
-.task-check{order:1;width:24px;height:24px;border-radius:50%;border:2px solid #111;background:#fff;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.task-item.completed:active,.task-item.completed:hover{background:#bdbdbd}
+.task-check{order:1;width:24px;height:24px;border-radius:50%;border:2px solid var(--alert);background:#fff;color:var(--alert);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .task-check.checked{background:#555;border-color:#555;color:#fff;font-size:14px}
 .task-info{order:2;flex:1 1 calc(100% - 34px);min-width:0;display:flex;flex-direction:column}
-.task-text{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;width:100%;color:#111}
+.task-text{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;width:100%;color:var(--alert-dark)}
 .task-item.completed .task-text{color:#555;font-weight:500;text-decoration:line-through}
 .task-meta{display:flex;gap:4px;margin-top:6px;align-items:center;flex-wrap:wrap}
 .task-item.completed .tag:not(.tag-done){background:#b0b0b0;color:#555;border-color:#999}
@@ -221,6 +222,7 @@ select{appearance:auto}
 @media(max-width:380px){
 .sidebar{min-width:50px;max-width:60px}
 .nav-item{padding:6px 2px;font-size:9px}
+.sidebar-logo{font-size:12px;letter-spacing:0}
 }
 
 /* Scrollbar & transitions */
@@ -242,7 +244,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#111;box-shado
 
 <!-- SIDEBAR -->
 <div class="sidebar">
-  <div class="sidebar-logo">PBX</div>
+  <div class="sidebar-logo">每日任务</div>
   <div class="sidebar-nav">
     <div class="nav-item active" data-panel="plan"><span class="nav-icon">📋</span>计划</div>
     <div class="nav-item" data-panel="sport"><span class="nav-icon">🏃</span>运动</div>
@@ -458,7 +460,7 @@ PBX.Plan = {
         <div class="plan-progress">
           <svg class="progress-ring" viewBox="0 0 50 50">
             <circle cx="25" cy="25" r="20" fill="none" stroke="#eee" stroke-width="4"/>
-            <circle cx="25" cy="25" r="20" fill="none" stroke="${pct>=90?'var(--green-mid)':pct>=50?'var(--pink)':'var(--pink-deep)'}" stroke-width="4" stroke-dasharray="${pct*1.26} ${126-pct*1.26}" stroke-linecap="round" transform="rotate(-90 25 25)"/>
+            <circle cx="25" cy="25" r="20" fill="none" stroke="${pct>=90?'#111':pct>=50?'#c62828':'#e57373'}" stroke-width="4" stroke-dasharray="${pct*1.26} ${126-pct*1.26}" stroke-linecap="round" transform="rotate(-90 25 25)"/>
             <text x="25" y="29" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">${pct}%</text>
           </svg>
           <div class="progress-text">${dt}<br>完成 ${completed}/${total}</div>
@@ -636,7 +638,7 @@ PBX.Plan = {
     dayTasks.forEach(t=>{
       const pTag = t.priority==='high'?'tag-high':t.priority==='mid'?'tag-mid':'tag-low';
       const sTag = t.status==='completed'?'tag-done':t.status==='in_progress'?'tag-progress':'tag-pending';
-      html += `<div style="display:flex;gap:4px;align-items:center;padding:4px 0;font-size:12px;${t.status==='completed'?'color:#666;text-decoration:line-through':'color:#111;font-weight:600'}">
+      html += `<div style="display:flex;gap:4px;align-items:center;padding:4px 0;font-size:12px;${t.status==='completed'?'color:#666;text-decoration:line-through':'color:#9b1c1c;font-weight:700'}">
         <span class="tag ${pTag}">${t.priority==='high'?'高':t.priority==='mid'?'中':'低'}</span>
         <span style="flex:1;white-space:normal;word-break:break-word;line-height:1.3">${t.text}</span>
         <span class="tag ${sTag}">${t.status==='completed'?'✓':t.status==='in_progress'?'►':'○'}</span>
@@ -1482,7 +1484,7 @@ PBX.Alarm = {
     // Also try Notification API if permitted - this works even when page is in background
     if('Notification' in window && Notification.permission === 'granted'){
       try{
-        new Notification(`⏰ PBX提醒: ${a.name}`, {
+        new Notification(`⏰ 每日任务提醒: ${a.name}`, {
           body: `${String(a.hour).padStart(2,'0')}:${String(a.minute).padStart(2,'0')}${a.note?' - '+a.note:''}`,
           tag: 'pbx-alarm-'+a.id,
           requireInteraction: true,
@@ -1778,7 +1780,7 @@ PBX.initPWA = function(){
         const banner = document.createElement('div');
         banner.id = 'installBanner';
         banner.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:500;font-size:13px;border-top:2px solid var(--pink)';
-        banner.innerHTML = `<div><strong>安装 PBX 应用</strong><br><span style="font-size:11px;color:#888">添加到主屏幕，离线也能用</span></div><div style="display:flex;gap:8px"><button onclick="PBX.installPWA()" style="padding:8px 16px;background:#111111;color:#fff;border:none;border-radius:8px;font-size:13px">安装</button><button onclick="document.getElementById('installBanner').remove()" style="padding:8px 12px;background:#eee;border:none;border-radius:8px;font-size:12px">暂不</button></div>`;
+        banner.innerHTML = `<div><strong>安装每日任务</strong><br><span style="font-size:11px;color:#888">添加到主屏幕，离线也能用</span></div><div style="display:flex;gap:8px"><button onclick="PBX.installPWA()" style="padding:8px 16px;background:#111111;color:#fff;border:none;border-radius:8px;font-size:13px">安装</button><button onclick="document.getElementById('installBanner').remove()" style="padding:8px 12px;background:#eee;border:none;border-radius:8px;font-size:12px">暂不</button></div>`;
         document.body.appendChild(banner);
       }
     }, 3000);
@@ -1789,7 +1791,7 @@ PBX.initPWA = function(){
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then(choice=>{
         if(choice.outcome === 'accepted'){
-          PBX.Modal.toast('PBX已安装到主屏幕 ✓');
+          PBX.Modal.toast('每日任务已安装到主屏幕 ✓');
         }
         deferredPrompt = null;
         const banner = document.getElementById('installBanner');
