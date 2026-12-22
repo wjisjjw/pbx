@@ -1,6 +1,6 @@
 {
-  "name": "PBX - 每日工作台",
-  "short_name": "PBX",
+  "name": "每日任务",
+  "short_name": "每日任务",
   "description": "个人每日工作台：计划、运动、复盘、提醒四合一",
   "start_url": "index.html",
   "display": "standalone",
