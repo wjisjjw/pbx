@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pbx-v5';
+const CACHE_NAME = 'pbx-v6';
 const ASSETS = [
   'index.html',
   'manifest.json',
@@ -113,7 +113,7 @@ function checkAlarmsInSW(){
 }
 
 function fireAlarmNotification(a){
-  self.registration.showNotification(`⏰ PBX提醒: ${a.name}`, {
+  self.registration.showNotification(`⏰ 每日任务提醒: ${a.name}`, {
     body: `${String(a.hour).padStart(2,'0')}:${String(a.minute).padStart(2,'0')}${a.note ? ' - '+a.note : ''}`,
     tag: 'pbx-alarm-' + a.id,
     requireInteraction: true,
