@@ -40,14 +40,14 @@ body{display:flex;flex-direction:row}
 .btn-primary{background:#111;color:#fff;border-color:#111}.btn-primary:hover{background:#333}
 .btn-green{background:#fff;color:#111;border-color:#111}.btn-green:hover{background:#e6e6e6}
 .btn-danger{background:#e0e0e0;color:#111;border-color:#888}.btn-danger:hover{background:#c8c8c8}
-.btn-sm{padding:6px 12px;font-size:13px;min-height:32px}
+.btn-sm{padding:4px 10px;font-size:12px;min-height:30px}
 .btn-outline{background:#fff;border:1px solid #111;color:#111}.btn-outline:hover{background:#ebebeb}
 input[type=text],input[type=number],input[type=time],textarea,select{width:100%;padding:12px 14px;border:1px solid #999;border-radius:var(--radius-sm);font-size:18px;background:#fff;color:#111;font-weight:500;min-height:44px}
 textarea{resize:vertical;min-height:80px}
 select{appearance:auto}
 .form-group{margin-bottom:10px}
 .form-label{font-size:16px;font-weight:600;margin-bottom:6px;display:block;color:#111}
-.tag{display:inline-block;padding:4px 12px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid #111}
+.tag{display:inline-block;padding:3px 10px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid #111;white-space:nowrap;flex-shrink:0}
 .tag-high{background:#111;color:#fff}
 .tag-mid{background:#444;color:#fff;border-color:#444}
 .tag-low{background:#fff;color:#111}
@@ -109,20 +109,20 @@ select{appearance:auto}
 
 /* Task list — 未完成：亮色白底黑字；已完成：灰色暗色系 */
 .task-list{margin-bottom:12px}
-.task-item{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);background:#ffffff;margin-bottom:8px;min-height:44px;cursor:pointer;transition:all .2s;border:1px solid #111;border-left:5px solid #111;color:#111}
+.task-item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 8px;padding:10px 12px;border-radius:var(--radius-sm);background:#ffffff;margin-bottom:8px;min-height:44px;cursor:pointer;transition:all .2s;border:1px solid #111;border-left:5px solid #111;color:#111}
 .task-item:active{background:#e6e6e6}
 .task-item:hover{background:#f7f7f7}
 .task-item.completed{background:#c8c8c8;border-color:#999;border-left-color:#666;color:#555}
-.task-check{width:24px;height:24px;border-radius:50%;border:2px solid #111;background:#fff;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.task-check{order:1;width:24px;height:24px;border-radius:50%;border:2px solid #111;background:#fff;color:#111;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .task-check.checked{background:#555;border-color:#555;color:#fff;font-size:14px}
-.task-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.task-info{order:2;flex:1 1 calc(100% - 34px);min-width:0;display:flex;flex-direction:column}
 .task-text{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;width:100%;color:#111}
 .task-item.completed .task-text{color:#555;font-weight:500;text-decoration:line-through}
-.task-meta{display:flex;gap:4px;margin-top:4px;align-items:center;flex-wrap:wrap}
+.task-meta{display:flex;gap:4px;margin-top:6px;align-items:center;flex-wrap:wrap}
 .task-item.completed .tag:not(.tag-done){background:#b0b0b0;color:#555;border-color:#999}
 .task-status-btn{padding:2px 6px;border-radius:8px;font-size:10px;cursor:pointer;border:1px solid #999;background:#fff;color:#111;font-weight:600}
 .task-item.completed .task-status-btn{background:#b8b8b8;color:#555;border-color:#999}
-.task-actions{display:flex;gap:4px;flex-shrink:0}
+.task-actions{display:inline-flex;gap:4px;flex-shrink:0;align-items:center;margin-left:auto}
 
 /* === SPORT MODULE === */
 .sport-stats{display:flex;gap:12px;margin-bottom:12px}
@@ -500,13 +500,13 @@ PBX.Plan = {
             <div class="task-meta">
               <span class="tag ${pTag}">${t.priority==='high'?'高':t.priority==='mid'?'中':'低'}</span>
               <span class="tag ${sTag}">${sLabel}</span>
-              ${slotLabel?`<span style="font-size:10px;color:#888">${slotLabel}</span>`:''}
+              ${slotLabel?`<span style="font-size:12px;color:#555;font-weight:600">${slotLabel}</span>`:''}
+              <span class="task-actions">
+                ${!isChecked?`<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();PBX.Plan.cycleStatus('${t.id}')">⏩</button>`:''}
+                <button class="btn btn-sm btn-green" onclick="event.stopPropagation();PBX.Plan.viewTask('${t.id}')">查看</button>
+                <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();PBX.Plan.deleteTask('${t.id}')">✕</button>
+              </span>
             </div>
-          </div>
-          <div class="task-actions">
-            ${!isChecked?`<button class="btn btn-sm btn-outline" onclick="event.stopPropagation();PBX.Plan.cycleStatus('${t.id}')">⏩</button>`:''}
-            <button class="btn btn-sm btn-green" onclick="event.stopPropagation();PBX.Plan.viewTask('${t.id}')">查看</button>
-            <button class="btn btn-sm btn-danger" onclick="event.stopPropagation();PBX.Plan.deleteTask('${t.id}')">✕</button>
           </div>
         </div>`;
       });
