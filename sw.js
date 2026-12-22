@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pbx-v6';
+const CACHE_NAME = 'pbx-v7';
 const ASSETS = [
   'index.html',
   'manifest.json',
